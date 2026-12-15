@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resenha Ultra Pro Max</title>
+<style>
+:root{--bg:#f6f3ff;--card:#ffffff;--text:#1b1530;--muted:#6b6380;--accent:#7c3aed;--on:#ffffff;--track:#e4dcfa}
+@media (prefers-color-scheme:dark){:root{--bg:#120d24;--card:#1d1638;--text:#f2eeff;--muted:#a79fc0;--accent:#a78bfa;--on:#140c2e;--track:#2f2552}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:420px;background:var(--card);border-radius:20px;padding:28px 24px;text-align:center}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 24px}
+button{width:100%;padding:18px 16px;font-size:18px;font-weight:600;border:none;border-radius:16px;background:var(--accent);color:var(--on);cursor:pointer;font-family:inherit}
+button:active{transform:scale(.98)}
+.track{height:10px;border-radius:6px;background:var(--track);margin:22px 0 12px;overflow:hidden}
+.bar{height:100%;width:0;background:var(--accent);transition:width .6s ease}
+.st{min-height:22px;font-size:15px;margin:0}
+.lv{margin:18px 0 0;color:var(--muted);font-size:14px}
+.lv b{color:var(--text);font-weight:600}
+.foot{margin:22px 0 0;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<main class="card">
+<h1>Resenha Ultra Pro Max</h1>
+<p class="sub">Toque no botão para ativar.</p>
+<button id="btn" type="button">Ativar Resenha Ultra Pro Max</button>
+<div class="track"><div class="bar" id="bar"></div></div>
+<p class="st" id="st">Aguardando ativação.</p>
+<p class="lv">Nível de resenha: <b id="lv">0</b></p>
+<p class="foot">Este aplicativo só pisca a lanterna. Nada mais.</p>
+</main>
+<script>
+var on=false,timer=null;
+var lines=["Chamando a galera…","Aquecendo a resenha…","Afinando o papo furado…","Enchendo o copo de assunto…","Resenha Ultra Pro Max no ar."];
+var btn=document.getElementById("btn"),bar=document.getElementById("bar"),st=document.getElementById("st"),lv=document.getElementById("lv");
+function lanterna(v){try{if(window.Lanterna){window.Lanterna.piscar(v);}}catch(e){}}
+btn.addEventListener("click",function(){
+  if(on){
+    on=false;clearInterval(timer);
+    lanterna(false);
+    bar.style.width="0%";
+    btn.textContent="Ativar Resenha Ultra Pro Max";
+    st.textContent="Resenha desativada. Por enquanto.";
+    lv.textContent="0";
+    return;
+  }
+  on=true;
+  lanterna(true);
+  btn.textContent="Desativar resenha";
+  var p=0,i=0;
+  st.textContent=lines[0];
+  timer=setInterval(function(){
+    p+=20;
+    bar.style.width=p+"%";
+    i=Math.min(i+1,lines.length-1);
+    st.textContent=lines[i];
+    if(p>=100){clearInterval(timer);lv.textContent="infinito";}
+  },700);
+});
+</script>
+</body>
+</html>
